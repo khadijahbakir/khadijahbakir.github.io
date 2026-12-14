@@ -2023,48 +2023,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       icon.className = state.darkMode ? 'fa-solid fa-moon text-[#E8B872]' : 'fa-solid fa-sun text-amber-700';
     }
 
-    // =========================================================================
-    // EDIT MODE & INLINE TEXT BINDING
-    // =========================================================================
-    function toggleEditMode() {
-      isEditMode = !isEditMode;
-      document.body.classList.toggle('edit-mode', isEditMode);
-      const toolbar = document.getElementById('edit-toolbar');
-      const label = document.getElementById('edit-btn-label');
-      const pvLabel = document.getElementById('pv-edit-label');
-
-      if (isEditMode) {
-        if (toolbar) toolbar.classList.remove('hidden');
-        if (label) label.textContent = 'Done';
-        if (pvLabel) pvLabel.textContent = 'Done Editing';
-        document.querySelectorAll('[data-editable]').forEach(el => el.contentEditable = 'true');
-        showToast('Edit Mode ON: Click any text or attach button to customize');
-      } else {
-        if (toolbar) toolbar.classList.add('hidden');
-        if (label) label.textContent = 'Edit Mode';
-        if (pvLabel) pvLabel.textContent = 'Edit / Attach';
-        document.querySelectorAll('[data-editable]').forEach(el => el.contentEditable = 'false');
-        saveState();
-        showToast('All changes saved!');
-      }
-      renderAll();
-      if (activeProjectModalId) renderProjectModalBody(activeProjectModalId);
-    }
-
-    function bindEditableListeners() {
-      document.addEventListener('input', (e) => {
-        const key = e.target.getAttribute('data-editable');
-        if (key && Object.prototype.hasOwnProperty.call(state, key)) {
-          state[key] = e.target.innerText.trim();
-          if (key === 'contactEmail') {
-            const mailBtn = document.getElementById('direct-mailto-btn');
-            if (mailBtn) mailBtn.href = 'mailto:' + state.contactEmail;
-          }
-          saveState();
-        }
-      });
-    }
-
+   
     // =========================================================================
     // RENDER ALL SECTIONS
     // =========================================================================
