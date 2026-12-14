@@ -1604,55 +1604,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL A: BUILT-IN MEDIA PICKER (IMAGE / VIDEO / PDF / URL)            -->
-  <!-- ===================================================================== -->
-  <div id="media-modal" class="fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm items-center justify-center p-4 hidden">
-    <div class="bg-[#FAF6F2] dark:bg-[#1E120D] border border-stone-300 dark:border-stone-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-[#231712] dark:text-[#FDF8F5]">
-      <div class="flex items-center justify-between">
-        <h3 id="media-modal-title" class="text-lg font-extrabold flex items-center gap-2">
-          <i class="fa-solid fa-photo-film text-amber-700 dark:text-[#E8B872]"></i>
-          <span>Attach Project Video (MP4 / YouTube Link)</span>
-        </h3>
-        <button onclick="closeMediaModal()" class="w-8 h-8 rounded-full bg-stone-200 dark:bg-stone-800 flex items-center justify-center cursor-pointer">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <!-- 1. Upload from Device -->
-      <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">1. Upload from Device</label>
-        <label class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-amber-600/60 hover:border-amber-700 rounded-2xl cursor-pointer bg-amber-500/10 transition">
-          <i class="fa-solid fa-cloud-arrow-up text-2xl text-amber-700 dark:text-[#E8B872] mb-1"></i>
-          <span id="media-upload-hint" class="text-xs font-bold text-center px-3">Select MP4 / WebM video or paste YouTube / Drive link</span>
-          <span class="text-[11px] text-stone-500 mt-0.5">Embedded cleanly for Save HTML</span>
-          <input id="local-media-input" type="file" accept="image/*,video/mp4,video/webm,video/ogg,.pdf,.doc,.docx" class="hidden" onchange="handleLocalMediaUpload(event)">
-        </label>
-      </div>
-
-      <div class="relative flex items-center py-1">
-        <div class="flex-grow border-t border-stone-300 dark:border-stone-800"></div>
-        <span class="mx-3 text-[11px] font-bold text-stone-400">OR PASTE LINK</span>
-        <div class="flex-grow border-t border-stone-300 dark:border-stone-800"></div>
-      </div>
-
-      <!-- 2. Paste Image / Video / Report Link -->
-      <div class="space-y-2.5">
-        <input id="url-media-input" type="url" placeholder="https://... (Image, MP4/YouTube, or Google Drive/PDF link)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent text-sm focus:outline-none focus:border-amber-700">
-        <div class="flex items-center gap-2">
-          <select id="url-media-type" class="px-3 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#2B1912] text-xs font-bold">
-            <option value="auto">Auto-detect</option>
-            <option value="image">Poster / Image</option>
-            <option value="video">Video</option>
-            <option value="report">Report / Document</option>
-          </select>
-          <button onclick="applyMediaUrl()" class="flex-1 py-2.5 rounded-xl bg-[#5C3A28] hover:bg-[#4A2E20] text-white text-sm font-bold cursor-pointer">
-            Apply Attachment
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
+  
 
   <!-- ===================================================================== -->
   <!-- MODAL B: INTERACTIVE PROJECT VIEWER (POSTER + REPORT + VIDEO + DESC)  -->
@@ -1710,9 +1662,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-[#E8B872] flex items-center gap-1.5">
               <i class="fa-solid fa-file-lines"></i> Report Document
             </span>
-            <button onclick="attachProjectReport(0)" class="px-3 py-1 rounded-full bg-[#5C3A28] hover:bg-[#4A2E20] text-white text-[11px] font-bold cursor-pointer">
-              <i class="fa-solid fa-upload mr-1"></i>Replace Report
-            </button>
           </div>
 
           
@@ -1742,11 +1691,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
         <div class="bg-stone-100/80 dark:bg-[#140C09]/80 border border-stone-200 dark:border-stone-800 rounded-2xl p-5 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-stone-500">Project Description</span>
-            <button onclick="toggleEditMode()" class="text-[11px] font-bold text-amber-800 dark:text-[#E8B872] hover:underline cursor-pointer">Edit Description</button>
-          </div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-stone-500">Reflection</span>
+           </div>
           <p contenteditable="false" onblur="updateProjectField(0, 'description', this.innerText)" class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
-            Collaborated in a three-member team to synthesize and analyze insights from an industry seminar led by Dr. Zahari Othman, a veteran educator with over 48 years of academic experience. We produced a structured technical report examining the Four Dimensions of Thinking (Critical, Creative, Mathematical, and Scientific) and mapped Higher-Order Thinking Skills (HOTS) directly to modern Computer Science and Data Engineering workflows. Key deliverables included translating abstract cognitive frameworks into practical technical applications such as applying scientific thinking to root-cause data anomaly detection, evaluative thinking to database architecture selection under budget constraints, and creative thinking to end-to-end data pipeline design.
+            Exploring Higher-Order Thinking Skills in the context of Data Engineering showed me that memorizing formulas or syntax is never enough to stand out in the tech industry. Over the next three years, I plan to bridge the gap between academic theory and industry readiness by actively participating in competitions and building hands-on projects. Challenging myself outside the lecture hall will sharpen my analytical instincts and prepare me to solve complex, real-world data problems.
           </p>
         </div>
       </div>
