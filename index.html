@@ -2031,13 +2031,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       bindEditableListeners();
     });
 
-    function saveState() {
-      try {
-        localStorage.setItem('khadijah_utm_portfolio_brown_v2', JSON.stringify(state));
-      } catch (e) {
-        showToast("Large file attached! Click 'Save HTML' to export & keep permanently.");
-      }
-    }
 
     function initHeroLensParallax() {
       const stage = document.getElementById('hero-stage');
@@ -2556,29 +2549,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       `;
     }
 
-    function attachProjectPoster(pIdx) {
-      pendingMediaCallback = (url) => {
-        state.projects[pIdx].poster = url;
-        state.projects[pIdx].thumbs[0] = url;
-      };
-      showMediaDialog('Attach Project Poster (Image)', 'Select PNG, JPG, or WEBP Poster Image');
-    }
-
-    function attachProjectReport(pIdx) {
-      pendingMediaCallback = (url, _type, fileName) => {
-        state.projects[pIdx].reportUrl = url;
-        state.projects[pIdx].reportName = fileName || 'Project_Report.pdf';
-      };
-      showMediaDialog('Attach Project Report (PDF / Document / Link)', 'Select PDF / DOC file or paste Google Drive / Docs link');
-    }
-
-    function attachProjectVideo(pIdx) {
-      pendingMediaCallback = (url) => {
-        state.projects[pIdx].video = { type: 'video', url };
-      };
-      showMediaDialog('Attach Project Video (MP4 / YouTube Link)', 'Select MP4 / WebM video or paste YouTube / Drive link');
-    }
-
+    
     // 4. Render Education Horizontal Card Track (#education)
     function renderEducationTrack() {
       const track = document.getElementById('education-track');
