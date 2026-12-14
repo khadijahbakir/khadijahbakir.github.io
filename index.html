@@ -1737,8 +1737,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div class="bg-stone-100/80 dark:bg-[#140C09]/80 border border-stone-200 dark:border-stone-800 rounded-2xl p-5 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold uppercase tracking-wider text-stone-500">Project Description</span>
-            <button onclick="toggleEditMode()" class="text-[11px] font-bold text-amber-800 dark:text-[#E8B872] hover:underline cursor-pointer">Edit Description</button>
-          </div>
+            </div>
           <p contenteditable="false" onblur="updateProjectField(0, 'description', this.innerText)" class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
             Collaborated in a three-member team to synthesize and analyze insights from an industry seminar led by Dr. Zahari Othman, a veteran educator with over 48 years of academic experience. We produced a structured technical report examining the Four Dimensions of Thinking (Critical, Creative, Mathematical, and Scientific) and mapped Higher-Order Thinking Skills (HOTS) directly to modern Computer Science and Data Engineering workflows. Key deliverables included translating abstract cognitive frameworks into practical technical applications such as applying scientific thinking to root-cause data anomaly detection, evaluative thinking to database architecture selection under budget constraints, and creative thinking to end-to-end data pipeline design.
           </p>
@@ -2584,80 +2583,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       });
     }
 
-    // =========================================================================
-    // BUILT-IN MEDIA & ATTACHMENT PICKER MODAL
-    // =========================================================================
-    function openMediaModal(target) {
-      if (target === 'avatar') {
-        pendingMediaCallback = (url, type) => { state.avatarMedia = { type, url }; };
-      }
-      showMediaDialog('Upload Profile Picture or Video', 'Select PNG, JPG, WEBP, GIF or MP4 / WEBM Video');
-    }
-
-    function openMediaModalForEdu(idx) {
-      pendingMediaCallback = (url) => { state.education[idx].logo = url; };
-      showMediaDialog('Upload Institution Crest / Logo', 'Select PNG, JPG, or SVG Logo');
-    }
-
-    function showMediaDialog(titleText, hintText) {
-      document.getElementById('local-media-input').value = '';
-      document.getElementById('url-media-input').value = '';
-      if (titleText) document.querySelector('#media-modal-title span').textContent = titleText;
-      if (hintText) document.getElementById('media-upload-hint').textContent = hintText;
-      const modal = document.getElementById('media-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeMediaModal() {
-      const modal = document.getElementById('media-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function handleLocalMediaUpload(event) {
-      const file = event.target.files[0];
-      if (!file || !pendingMediaCallback) return;
-      const isVideo = file.type.startsWith('video/');
-      const isReport = file.type === 'application/pdf' || /\.(pdf|doc|docx)$/i.test(file.name);
-      const detectedType = isVideo ? 'video' : (isReport ? 'report' : 'image');
-
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        pendingMediaCallback(e.target.result, detectedType, file.name);
-        saveState();
-        renderAll();
-        if (activeProjectModalId) renderProjectModalBody(activeProjectModalId);
-        closeMediaModal();
-        showToast(`${file.name} attached!`);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function applyMediaUrl() {
-      const url = document.getElementById('url-media-input').value.trim();
-      const mode = document.getElementById('url-media-type').value;
-      if (!url || !pendingMediaCallback) return;
-      let detectedType = mode;
-      if (mode === 'auto') {
-        if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url) || extractYouTubeID(url)) detectedType = 'video';
-        else if (/\.pdf(\?.*)?$/i.test(url)) detectedType = 'report';
-        else detectedType = 'image';
-      }
-      const cleanName = url.split('/').pop().split('?')[0] || 'External_Attachment';
-      pendingMediaCallback(url, detectedType, cleanName);
-      saveState();
-      renderAll();
-      if (activeProjectModalId) renderProjectModalBody(activeProjectModalId);
-      closeMediaModal();
-      showToast('Attachment link applied!');
-    }
-
-    function extractYouTubeID(url) {
-      const m = url.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|shorts\/)([^#\&\?]*).*/);
-      return (m && m[2].length === 11) ? m[2] : null;
-    }
-
+   
     // =========================================================================
     // LIGHTBOX, CONTACT ACTIONS & STANDALONE HTML EXPORT
     // =========================================================================
