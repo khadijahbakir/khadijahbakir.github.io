@@ -2142,24 +2142,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     // 3. Render Vibrant Project Folder Cards (Click to Open Interactive Modal)
-    function renderProjectFolders() {
-      const grid = document.getElementById('folders-grid');
-      if (!grid) return;
-      grid.innerHTML = state.projects.map((proj, pIdx) => {
-        const thumb1 = proj.poster || proj.thumbs[0];
-        const thumb2 = proj.thumbs[1] || thumb1;
-        const thumb3 = proj.thumbs[2] || thumb1;
-        return `
+   
           <div onclick="openProjectModal('${proj.id}')" class="folder-wrapper ${proj.colorClass} select-none">
             <div class="folder-tab"></div>
             <div class="folder-back"></div>
 
-            <!-- Fanned Thumbnail Previews -->
-            <div class="folder-thumbs">
-              <img src="${thumb1}" alt="Poster Preview" class="folder-thumb-card" />
-              <img src="${thumb2}" alt="Content Preview" class="folder-thumb-card" />
-              <img src="${thumb3}" alt="Summary Preview" class="folder-thumb-card" />
-            </div>
+            
 
             ${isEditMode ? `
               <div onclick="event.stopPropagation()" class="absolute top-8 right-3 z-20 flex items-center gap-1.5">
