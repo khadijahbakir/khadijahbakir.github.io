@@ -958,10 +958,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     .folder-thumb-card:nth-child(1) {
       transform: translateX(12px) translateY(8px) rotate(-8deg);
     }
+    .folder-thumb-card:nth-child(2) {
+      transform: translateY(0px) scale(1.04);
+      z-index: 2;
+    }
+    .folder-thumb-card:nth-child(3) {
+      transform: translateX(-12px) translateY(8px) rotate(8deg);
+    }
     .folder-wrapper:hover .folder-thumb-card:nth-child(1) {
       transform: translateX(-4px) translateY(-14px) rotate(-13deg);
     }
-    
+    .folder-wrapper:hover .folder-thumb-card:nth-child(2) {
+      transform: translateY(-22px) scale(1.08);
+    }
+    .folder-wrapper:hover .folder-thumb-card:nth-child(3) {
+      transform: translateX(4px) translateY(-14px) rotate(13deg);
+    }
+
     /* Folder Color Themes (Deep Espresso vs Warm Caramel-Chestnut Brown) */
     .folder-blue .folder-tab, .folder-blue .folder-back { background: #3E2723; }
     .folder-blue .folder-front { background: linear-gradient(135deg, #6D4C41 0%, #4E342E 60%, #3E2723 100%); }
@@ -972,7 +985,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     .folder-red .folder-tab, .folder-red .folder-back { background: #7C2D12; }
     .folder-red .folder-front { background: linear-gradient(135deg, #C2410C 0%, #9A3412 60%, #7C2D12 100%); }
 
-
+   
     /* Hide Scrollbars cleanly */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -1005,8 +1018,19 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <button onclick="toggleDarkMode()" aria-label="Toggle Light/Dark Theme" class="w-9 h-9 rounded-full bg-stone-200/80 dark:bg-stone-800 hover:bg-stone-300/80 dark:hover:bg-stone-700 flex items-center justify-center text-sm transition cursor-pointer">
           <i id="theme-icon" class="fa-solid fa-sun text-amber-700"></i>
         </button>
+      </div>
     </div>
 
+    <!-- Edit Mode Banner Toolbar -->
+    <div id="edit-toolbar" class="bg-[#5C3A28] text-amber-50 text-xs font-bold px-4 py-2 hidden">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <span><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Edit Mode Active — Click any text to edit inline, attach posters/reports/videos, then click <strong>Save HTML</strong>.</span>
+        <button onclick="resetToDefault()" class="px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white text-[11px] font-extrabold cursor-pointer">
+          Reset Default
+        </button>
+      </div>
+    </div>
+  </header>
 
   <!-- ===================================================================== -->
   <!-- SECTION 1: TIKTOK-INSPIRED HERO WORDMARK + GLASS LENS 'O'             -->
