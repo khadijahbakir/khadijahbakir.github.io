@@ -985,13 +985,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </nav>
 
 
-    <!-- Edit Mode Banner Toolbar -->
-    <div id="edit-toolbar" class="bg-[#5C3A28] text-amber-50 text-xs font-bold px-4 py-2 hidden">
-      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <span><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Edit Mode Active — Click any text to edit inline, attach posters/reports/videos, then click <strong>Save HTML</strong>.</span>
-        <button onclick="resetToDefault()" class="px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white text-[11px] font-extrabold cursor-pointer">
-          Reset Default
-        </button>
       </div>
     </div>
   </header>
@@ -1065,11 +1058,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           </button>
         </div>
 
-        <!-- One-Click Direct Photo Upload Button -->
-        <button onclick="openMediaModal('avatar')" class="mb-5 px-3.5 py-1.5 rounded-full navy-glass-card hover:bg-white/15 text-[11px] font-bold text-[#E8B872] inline-flex items-center gap-1.5 cursor-pointer transition">
-          <i class="fa-solid fa-camera"></i>
-          <span>Change / Upload Profile Photo</span>
-        </button>
 
         <!-- Bio Paragraph -->
         <p data-editable="bioParagraph" class="text-xs sm:text-sm md:text-[15px] text-amber-100/90 leading-relaxed mb-6" contenteditable="false">Hi, I'm Khadijah Al-Bakir - a first-year Data Engineering student at Universiti Teknologi Malaysia (UTM). I am passionate about building reliable data foundations and solving complex problems with code. Currently, I’m sharpening my skills in database management, cloud architecture, and software development using SQL, Java, C++, and AWS.</p>
@@ -1698,8 +1686,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div class="bg-stone-100/80 dark:bg-[#140C09]/80 border border-stone-200 dark:border-stone-800 rounded-2xl p-5 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold uppercase tracking-wider text-stone-500">Reflection</span>
-            <button onclick="toggleEditMode()" class="text-[11px] font-bold text-amber-800 dark:text-[#E8B872] hover:underline cursor-pointer">Edit Description</button>
-          </div>
+           </div>
           <p contenteditable="false" onblur="updateProjectField(1, 'description', this.innerText)" class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
             Exploring Higher-Order Thinking Skills in the context of Data Engineering showed me that memorizing formulas or syntax is never enough to stand out in the tech industry. Over the next three years, I plan to bridge the gap between academic theory and industry readiness by actively participating in competitions and building hands-on projects. Challenging myself outside the lecture hall will sharpen my analytical instincts and prepare me to solve complex, real-world data problems.
           </p>
